@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Produtos - Ane Cortinas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+    <div id="app" class="flex flex-col min-h-screen">
+        
+        <header id="main-header" class="sticky top-0 z-40 bg-white/80 backdrop-blur-lg shadow-sm"></header>
+
+        <main class="flex-grow container mx-auto px-4 py-8 md:py-12">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-playfair-display">Nossa Coleção</h1>
+                <p class="mt-2 text-stone-600 max-w-2xl mx-auto">Explore nossa seleção de cortinas, persianas e acessórios, criados para adicionar um toque de classe e conforto ao seu lar.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters -->
+                <aside class="lg:w-1/4 xl:w-1/5 space-y-6">
+                    <div class="relative">
+                        <input type="search" id="search-input" placeholder="Buscar produtos..." class="w-full pl-10 pr-4 py-2 border rounded-md bg-white focus:ring-2 focus:ring-amber-800 focus:border-amber-800">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-lg mb-3 border-b pb-2">Categorias</h3>
+                        <div id="category-filters" class="space-y-2">
+                           <!-- Category filters will be loaded here -->
+                        </div>
+                    </div>
+                     <div>
+                        <h3 class="font-semibold text-lg mb-3 border-b pb-2">Faixa de Preço</h3>
+                        <div class="flex items-center gap-2">
+                            <input type="range" id="price-range" min="0" max="1000" value="1000" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-amber-800">
+                        </div>
+                        <span class="text-sm text-stone-600">Até R$ <span id="price-value">1000</span></span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-3 border-b pb-2">Ordenar por</h3>
+                        <select id="sort-by" class="w-full p-2 border rounded-md bg-white focus:ring-2 focus:ring-amber-800 focus:border-amber-800">
+                            <option value="relevance">Relevância</option>
+                            <option value="price-asc">Preço: Menor para Maior</option>
+                            <option value="price-desc">Preço: Maior para Menor</option>
+                            <option value="name-asc">Nome: A-Z</option>
+                            <option value="name-desc">Nome: Z-A</option>
+                        </select>
+                    </div>
+                    <button id="clear-filters" class="w-full bg-stone-200 text-stone-800 py-2 rounded-md hover:bg-stone-300 transition">Limpar Filtros</button>
+                </aside>
+
+                <!-- Product Grid -->
+                <section class="lg:w-3/4 xl:w-4/5">
+                    <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- Product cards will be dynamically inserted here -->
+                    </div>
+                    <div id="no-results" class="hidden text-center py-16">
+                        <i data-lucide="search-x" class="mx-auto w-16 h-16 text-stone-400 mb-4"></i>
+                        <h3 class="text-2xl font-semibold">Nenhum produto encontrado</h3>
+                        <p class="text-stone-600 mt-2">Tente ajustar seus filtros ou limpar a busca.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer id="main-footer" class="bg-stone-900 text-stone-300 mt-16"></footer>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module">
+        import { initMain } from './js/main.js';
+        import { getProducts, getCategories } from './js/api.js';
+        import { createProductCard } from './js/components.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initMain();
+
+            const productList = document.getElementById('product-list');
+            const categoryFiltersContainer = document.getElementById('category-filters');
+            const priceRange = document.getElementById('price-range');
+            const priceValue = document.getElementById('price-value');
+            const sortBy = document.getElementById('sort-by');
+            const clearFiltersBtn = document.getElementById('clear-filters');
+            const noResultsDiv = document.getElementById('no-results');
+            const searchInput = document.getElementById('search-input');
+
+            let allProducts = [];
+            let allCategories = [];
+            
+            const loadCategories = async () => {
+                try {
+                    allCategories = await getCategories();
+                    categoryFiltersContainer.innerHTML = '';
+                    allCategories.forEach(category => {
+                        const div = document.createElement('div');
+                        div.className = 'flex items-center';
+                        div.innerHTML = `
+                            <input type="checkbox" id="cat-${category.id}" name="category" value="${category.id}" class="h-4 w-4 rounded border-gray-300 text-amber-800 focus:ring-amber-800">
+                            <label for="cat-${category.id}" class="ml-3 text-sm text-gray-600 cursor-pointer">${category.name}</label>
+                        `;
+                        categoryFiltersContainer.appendChild(div);
+                    });
+                } catch (error) {
+                    console.error("Failed to load categories", error);
+                    categoryFiltersContainer.innerHTML = '<p class="text-red-500 text-sm">Erro ao carregar categorias.</p>';
+                }
+            };
+
+            const renderProducts = (products) => {
+                productList.innerHTML = '';
+                if (products.length === 0) {
+                    noResultsDiv.classList.remove('hidden');
+                    productList.classList.add('hidden');
+                } else {
+                    noResultsDiv.classList.add('hidden');
+                    productList.classList.remove('hidden');
+                    products.forEach(product => {
+                        productList.appendChild(createProductCard(product));
+                    });
+                }
+                lucide.createIcons();
+            };
+
+            const applyFiltersAndSort = () => {
+                let filteredProducts = [...allProducts];
+
+                // Search filter
+                const searchTerm = searchInput.value.toLowerCase();
+                if (searchTerm) {
+                    filteredProducts = filteredProducts.filter(p => 
+                        p.name.toLowerCase().includes(searchTerm) ||
+                        p.description.toLowerCase().includes(searchTerm) ||
+                        (p.tags && p.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+                    );
+                }
+
+                // Category filter
+                const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+                if (selectedCategories.length > 0) {
+                    filteredProducts = filteredProducts.filter(p => selectedCategories.includes(p.category));
+                }
+
+                // Price filter
+                const maxPrice = parseFloat(priceRange.value);
+                filteredProducts = filteredProducts.filter(p => p.price <= maxPrice);
+
+                // Sorting
+                const sortValue = sortBy.value;
+                filteredProducts.sort((a, b) => {
+                    switch (sortValue) {
+                        case 'price-asc': return a.price - b.price;
+                        case 'price-desc': return b.price - a.price;
+                        case 'name-asc': return a.name.localeCompare(b.name);
+                        case 'name-desc': return b.name.localeCompare(a.name);
+                        default: return 0;
+                    }
+                });
+
+                renderProducts(filteredProducts);
+            };
+            
+            const loadProducts = async () => {
+                try {
+                    allProducts = await getProducts();
+                    
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const categoryParam = urlParams.get('category');
+                    if(categoryParam){
+                        const checkbox = document.getElementById(`cat-${categoryParam}`);
+                        if(checkbox) checkbox.checked = true;
+                    }
+
+                    applyFiltersAndSort();
+                } catch (error) {
+                    console.error("Failed to load products", error);
+                    productList.innerHTML = '<p class="col-span-full text-center text-red-500">Erro ao carregar produtos.</p>';
+                }
+            };
+
+            // Event Listeners
+            priceRange.addEventListener('input', (e) => {
+                priceValue.textContent = e.target.value;
+            });
+            priceRange.addEventListener('change', applyFiltersAndSort);
+            sortBy.addEventListener('change', applyFiltersAndSort);
+            categoryFiltersContainer.addEventListener('change', applyFiltersAndSort);
+            searchInput.addEventListener('input', applyFiltersAndSort);
+
+            clearFiltersBtn.addEventListener('click', () => {
+                document.querySelectorAll('input[name="category"]:checked').forEach(cb => cb.checked = false);
+                searchInput.value = '';
+                priceRange.value = 1000;
+                priceValue.textContent = 1000;
+                sortBy.value = 'relevance';
+                applyFiltersAndSort();
+            });
+
+            await loadCategories();
+            await loadProducts();
+        });
+    </script>
+</body>
+</html>

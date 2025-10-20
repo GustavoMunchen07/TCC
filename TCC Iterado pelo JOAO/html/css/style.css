@@ -1,0 +1,112 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #a8a29e; /* stone-400 */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Authentication Page Tabs */
+.tab-btn {
+    flex-grow: 1;
+    padding: 0.75rem;
+    font-weight: 500;
+    color: #78716c; /* stone-500 */
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+.tab-btn.active {
+    color: #44403c; /* stone-700 */
+    border-bottom-color: #a37336; /* amber-800 */
+}
+
+/* Form Styles */
+.form-input {
+    @apply w-full px-3 py-2 border border-stone-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-800/50 focus:border-amber-800 transition;
+}
+.btn-primary {
+    @apply w-full bg-amber-800 text-white font-semibold py-2.5 px-4 rounded-md hover:bg-amber-900 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-800;
+}
+
+/* Checkout Steps */
+.step {
+    @apply flex flex-col items-center text-stone-500;
+}
+.step.active {
+    @apply text-amber-800 font-semibold;
+}
+.step-icon {
+    @apply w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center font-bold text-stone-500 border-2 border-transparent;
+}
+.step.active .step-icon {
+    @apply bg-amber-800 text-white;
+}
+.step-connector {
+    @apply flex-auto border-t-2 border-stone-200 mx-4;
+}
+.step.active + .step-connector {
+     @apply border-amber-800;
+}
+
+
+/* Order Status Badge */
+.status-badge {
+    @apply text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full;
+}
+.status-pending_payment { @apply bg-yellow-100 text-yellow-800; }
+.status-processing { @apply bg-blue-100 text-blue-800; }
+.status-in_production { @apply bg-indigo-100 text-indigo-800; }
+.status-shipped { @apply bg-purple-100 text-purple-800; }
+.status-completed { @apply bg-green-100 text-green-800; }
+.status-canceled { @apply bg-red-100 text-red-800; }
+
+
+/* Stock Status Badge */
+.stock-status-badge {
+    @apply text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full;
+}
+.stock-ok { @apply bg-green-100 text-green-800; }
+.stock-low { @apply bg-yellow-100 text-yellow-800; }
+.stock-out { @apply bg-red-100 text-red-800; }
+
+
+/* Admin Styles */
+.admin-input {
+    @apply block w-full px-3 py-2 bg-stone-200/50 border border-stone-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition text-stone-800;
+}
+
+.admin-input:-webkit-autofill,
+.admin-input:-webkit-autofill:hover, 
+.admin-input:-webkit-autofill:focus, 
+.admin-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #292524 inset !important; /* stone-800 */
+    -webkit-text-fill-color: #e7e5e4 !important; /* stone-200 */
+    caret-color: white;
+}
+.admin-label {
+    @apply block text-sm font-medium text-stone-700 mb-1;
+}
+.admin-card {
+    @apply bg-white p-6 rounded-lg shadow-md;
+}
+.sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-stone-300 hover:bg-stone-800 hover:text-white transition-colors;
+}
+.sidebar-link.active {
+    @apply bg-amber-700 text-white shadow-inner;
+}

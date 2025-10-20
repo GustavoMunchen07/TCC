@@ -1,0 +1,149 @@
+[
+    {
+        "id": "prod_1",
+        "name": "Cortina de Linho Sob Medida",
+        "sku": "ANC-LIN-001",
+        "description": "Uma cortina de linho elegante e atemporal, confeccionada sob medida para o seu espa\u00e7o. Proporciona privacidade com uma suave filtragem de luz, criando um ambiente acolhedor.",
+        "price": 89.9,
+        "images": [
+            "https:\/\/images.pexels.com\/photos\/1464438\/pexels-photo-1464438.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+        ],
+        "category": "cat1",
+        "inventoryType": "made_to_order",
+        "quantity": 0,
+        "customizableAttributes": [
+            {
+                "label": "Tipo de Tecido",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Linho Sint\u00e9tico",
+                        "priceModifier": 0
+                    },
+                    {
+                        "name": "Linho Puro",
+                        "priceModifier": 50
+                    },
+                    {
+                        "name": "Gaze de Linho",
+                        "priceModifier": 35
+                    }
+                ]
+            },
+            {
+                "label": "Cor",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Branco Cru",
+                        "priceModifier": 0
+                    },
+                    {
+                        "name": "Bege",
+                        "priceModifier": 5
+                    },
+                    {
+                        "name": "Cinza Claro",
+                        "priceModifier": 5
+                    }
+                ]
+            },
+            {
+                "label": "Largura (cm)",
+                "type": "number",
+                "pricePerUnit": 0.8
+            },
+            {
+                "label": "Altura (cm)",
+                "type": "number",
+                "pricePerUnit": 0.7
+            }
+        ],
+        "isActive": true,
+        "tags": [
+            "linho",
+            "sob medida",
+            "sala"
+        ]
+    },
+    {
+        "id": "prod_2",
+        "name": "Persiana Rol\u00f4 Blackout",
+        "sku": "ANC-BLK-002",
+        "description": "Ideal para quartos e salas de TV, a Persiana Rol\u00f4 Blackout oferece bloqueio total da luz, garantindo escurid\u00e3o e privacidade. Design minimalista e funcional.",
+        "price": 249.9,
+        "images": [
+            "https:\/\/images.pexels.com\/photos\/3935327\/pexels-photo-3935327.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+        ],
+        "category": "cat2",
+        "inventoryType": "in_stock",
+        "quantity": 25,
+        "customizableAttributes": [],
+        "isActive": true,
+        "tags": [
+            "blackout",
+            "persiana",
+            "quarto"
+        ]
+    },
+    {
+        "id": "prod_3",
+        "name": "Trilho Su\u00ed\u00e7o Simples (Metro)",
+        "sku": "ANC-ACS-001",
+        "description": "Trilho su\u00ed\u00e7o de alum\u00ednio branco, discreto e resistente. Vendido por metro linear. Ideal para um deslizamento suave e silencioso de suas cortinas.",
+        "price": 35,
+        "images": [
+            "https:\/\/images.pexels.com\/photos\/7018391\/pexels-photo-7018391.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+        ],
+        "category": "cat3",
+        "inventoryType": "in_stock",
+        "quantity": 150,
+        "customizableAttributes": [],
+        "isActive": true,
+        "tags": [
+            "acessorio",
+            "trilho"
+        ]
+    },
+    {
+        "id": "prod_4",
+        "name": "Cortina Voil com Forro",
+        "sku": "ANC-VOI-001",
+        "description": "Leveza e eleg\u00e2ncia definem a cortina de Voil. Acompanha forro em microfibra para maior privacidade sem perder a luminosidade. Tamanho padr\u00e3o de 3.00m x 2.50m.",
+        "price": 320.5,
+        "images": [
+            "https:\/\/images.pexels.com\/photos\/276528\/pexels-photo-276528.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+        ],
+        "category": "cat1",
+        "inventoryType": "in_stock",
+        "quantity": 15,
+        "customizableAttributes": [],
+        "isActive": true,
+        "tags": [
+            "voil",
+            "pronta entrega",
+            "sala"
+        ]
+    },
+    {
+        "id": "prod_5",
+        "name": "Persiana Horizontal de Alum\u00ednio",
+        "sku": "ANC-ALU-001",
+        "description": "Vers\u00e1til e pr\u00e1tica, a persiana horizontal de alum\u00ednio \u00e9 perfeita para cozinhas e escrit\u00f3rios. Controle preciso da luminosidade e f\u00e1cil de limpar.",
+        "price": 189,
+        "images": [
+            "https:\/\/images.pexels.com\/photos\/1571457\/pexels-photo-1571457.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+        ],
+        "category": "cat2",
+        "inventoryType": "in_stock",
+        "quantity": 30,
+        "customizableAttributes": [],
+        "isActive": true,
+        "tags": [
+            "persiana",
+            "aluminio",
+            "escritorio"
+        ],
+        "stock": 29
+    }
+]

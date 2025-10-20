@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ane Cortinas - Elegância a cada dobra</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+    <div id="app" class="flex flex-col min-h-screen">
+        
+        <header id="main-header" class="sticky top-0 z-40 bg-white/80 backdrop-blur-lg shadow-sm"></header>
+
+        <main class="flex-grow">
+            <!-- Hero Section -->
+            <section class="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-white overflow-hidden">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none">
+                    <source src="https://videos.pexels.com/video-files/8538787/8538787-hd.mp4" type="video/mp4">
+                    Seu navegador não suporta o vídeo.
+                </video>
+                <div class="relative z-20 text-center px-4" id="hero-content">
+                    <h1 class="text-4xl md:text-6xl font-playfair-display mb-4 font-medium leading-tight">Elegância a cada dobra.</h1>
+                    <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 font-light">Descubra cortinas e persianas sob medida que transformam seu ambiente com sofisticação e estilo.</p>
+                    <a href="products.html" class="bg-white text-stone-900 font-semibold py-3 px-8 rounded-full hover:bg-stone-200 transition-all duration-300 transform hover:scale-105 shadow-lg">Ver Coleção</a>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="py-16 lg:py-24 bg-stone-100">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-playfair-display">Navegue por Categorias</h2>
+                        <p class="mt-2 text-stone-600">Encontre a solução perfeita para seu espaço.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center" id="category-grid">
+                        <!-- Categories will be dynamically inserted here -->
+                        <div class="col-span-full text-center">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="py-16 lg:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-playfair-display">Produtos em Destaque</h2>
+                        <p class="mt-2 text-stone-600">Os mais amados por nossos clientes.</p>
+                    </div>
+                    <div id="featured-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        <!-- Product cards will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="main-footer" class="bg-stone-900 text-stone-300"></footer>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module">
+        import { initMain } from './js/main.js';
+        import { getProducts, getCategories } from './js/api.js';
+        import { createProductCard } from './js/components.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initMain();
+
+            const featuredProductsGrid = document.getElementById('featured-products-grid');
+            if (featuredProductsGrid) {
+                try {
+                    const allProducts = await getProducts();
+                    const featuredProducts = allProducts.slice(0, 4); // Show first 4 as featured
+                    
+                    if (featuredProducts.length === 0) {
+                        featuredProductsGrid.innerHTML = '<p class="col-span-full text-center">Nenhum produto em destaque no momento.</p>';
+                    } else {
+                        featuredProductsGrid.innerHTML = '';
+                        featuredProducts.forEach(product => {
+                            featuredProductsGrid.appendChild(createProductCard(product));
+                        });
+                        lucide.createIcons();
+                    }
+                } catch (error) {
+                    console.error('Error loading featured products:', error);
+                    featuredProductsGrid.innerHTML = '<p class="col-span-full text-center text-red-500">Não foi possível carregar os produtos.</p>';
+                }
+            }
+
+            const categoryGrid = document.getElementById('category-grid');
+            const categoryImages = {
+                'cat1': 'https://images.pexels.com/photos/1648771/pexels-photo-1648771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+                'cat2': 'https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+                'cat3': 'https://images.pexels.com/photos/7018391/pexels-photo-7018391.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
+            };
+
+            if (categoryGrid) {
+                try {
+                    const categories = await getCategories();
+                    categoryGrid.innerHTML = ''; // Clear hardcoded content
+                    categories.forEach(category => {
+                        const categoryHtml = `
+                            <a href="products.html?category=${category.id}" class="group block overflow-hidden rounded-lg">
+                                <div class="relative h-96">
+                                    <img src="${categoryImages[category.id] || 'https://images.pexels.com/photos/276528/pexels-photo-276528.jpeg'}" alt="${category.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                    <div class="absolute inset-0 bg-black/30"></div>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <h3 class="text-white text-3xl font-playfair-display">${category.name}</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        `;
+                        categoryGrid.insertAdjacentHTML('beforeend', categoryHtml);
+                    });
+                } catch (error) {
+                    console.error('Error loading categories:', error);
+                    categoryGrid.innerHTML = '<p class="col-span-full text-center text-red-500">Não foi possível carregar as categorias.</p>';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

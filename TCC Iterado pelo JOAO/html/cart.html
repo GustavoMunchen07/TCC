@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras - Ane Cortinas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-stone-100 text-stone-800 antialiased">
+    <div id="app" class="flex flex-col min-h-screen">
+        <header id="main-header" class="sticky top-0 z-40 bg-white/80 backdrop-blur-lg shadow-sm"></header>
+
+        <main class="flex-grow container mx-auto px-4 py-8 md:py-16">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-playfair-display">Meu Carrinho</h1>
+            </div>
+
+            <div id="cart-container" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Cart items and summary will be rendered here -->
+            </div>
+
+            <div id="empty-cart" class="hidden text-center py-16">
+                <i data-lucide="shopping-cart" class="mx-auto w-16 h-16 text-stone-400 mb-4"></i>
+                <h2 class="text-2xl font-semibold">Seu carrinho está vazio</h2>
+                <p class="text-stone-600 mt-2">Adicione produtos para vê-los aqui.</p>
+                <a href="products.html" class="mt-6 inline-block bg-amber-800 text-white font-semibold py-3 px-8 rounded-full hover:bg-amber-900 transition-colors duration-300">Continuar Comprando</a>
+            </div>
+        </main>
+
+        <footer id="main-footer" class="bg-stone-900 text-stone-300"></footer>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module">
+        import { initMain } from './js/main.js';
+        import { getCart, updateCartItemQuantity, removeFromCart } from './js/cart.js';
+        import { getProductById } from './js/api.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMain();
+            renderCart();
+        });
+
+        async function renderCart() {
+            const cart = getCart();
+            const cartContainer = document.getElementById('cart-container');
+            const emptyCartDiv = document.getElementById('empty-cart');
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '';
+                cartContainer.classList.add('hidden');
+                emptyCartDiv.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            cartContainer.classList.remove('hidden');
+            emptyCartDiv.classList.add('hidden');
+
+            let itemsHtml = '';
+            let subtotal = 0;
+
+            for (const item of cart) {
+                const product = await getProductById(item.id);
+                if (product) {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    
+                    const customizationsHtml = item.customizations.map(c => `
+                        <p class="text-xs text-stone-500">${c.label}: ${c.value}</p>
+                    `).join('');
+
+                    itemsHtml += `
+                        <div class="flex items-start gap-4 p-4 border-b">
+                            <img src="${product.images[0]}" alt="${item.name}" class="w-24 h-24 object-cover rounded-md">
+                            <div class="flex-grow">
+                                <h3 class="font-semibold">${item.name}</h3>
+                                ${customizationsHtml}
+                                <p class="text-sm font-medium text-amber-800 mt-1">R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-2">
+                                <div class="flex items-center border rounded-md">
+                                    <button class="quantity-change p-1" data-id="${item.cartItemId}" data-change="-1">-</button>
+                                    <input type="text" value="${item.quantity}" class="w-10 text-center border-l border-r" readonly>
+                                    <button class="quantity-change p-1" data-id="${item.cartItemId}" data-change="1">+</button>
+                                </div>
+                                <span class="font-semibold">R$ ${itemTotal.toFixed(2).replace('.', ',')}</span>
+                                <button class="remove-item text-red-500 hover:text-red-700 text-xs" data-id="${item.cartItemId}">Remover</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            const shippingCost = 25.00; // Mock shipping cost
+            const total = subtotal + shippingCost;
+
+            cartContainer.innerHTML = `
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-md">
+                    <h2 class="text-xl font-semibold p-4 border-b">Itens do Carrinho</h2>
+                    <div id="cart-items-list" class="divide-y">${itemsHtml}</div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-2">Resumo do Pedido</h2>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Subtotal</span>
+                                <span>R$ ${subtotal.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Frete</span>
+                                <span>R$ ${shippingCost.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg pt-2 border-t mt-2">
+                                <span>Total</span>
+                                <span>R$ ${total.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                        </div>
+                        <a href="checkout.html" class="mt-6 w-full text-center bg-amber-800 text-white font-semibold py-3 px-8 rounded-full hover:bg-amber-900 transition-colors duration-300 block">
+                            Finalizar Compra
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            attachCartEventListeners();
+        }
+
+        function attachCartEventListeners() {
+            document.querySelectorAll('.quantity-change').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const cartItemId = e.currentTarget.dataset.id;
+                    const change = parseInt(e.currentTarget.dataset.change);
+                    const currentItem = getCart().find(item => item.cartItemId === cartItemId);
+                    const newQuantity = currentItem.quantity + change;
+                    if (newQuantity > 0) {
+                        updateCartItemQuantity(cartItemId, newQuantity);
+                        renderCart();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const cartItemId = e.currentTarget.dataset.id;
+                    if (confirm('Tem certeza que deseja remover este item?')) {
+                        removeFromCart(cartItemId);
+                        initMain(); // To update header count
+                        renderCart();
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

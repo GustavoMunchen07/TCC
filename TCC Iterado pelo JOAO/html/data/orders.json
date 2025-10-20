@@ -1,0 +1,99 @@
+[
+    {
+        "id": "order_1715377543261",
+        "customerId": "user_1",
+        "customerName": "Cliente Teste",
+        "customerEmail": "cliente@email.com",
+        "items": [
+            {
+                "id": "prod_2",
+                "name": "Persiana Rol\u00f4 Blackout",
+                "quantity": 2,
+                "price": 249.9,
+                "customizations": []
+            }
+        ],
+        "totalAmount": 524.8,
+        "shippingAddress": {
+            "street": "Rua das Flores, 123",
+            "city": "S\u00e3o Paulo",
+            "zipCode": "01234-567"
+        },
+        "shippingCost": 25,
+        "status": "canceled",
+        "createdAt": "2025-05-09T18:45:43.261Z"
+    },
+    {
+        "id": "order_1715377601982",
+        "customerId": "user_1",
+        "customerName": "Cliente Teste",
+        "customerEmail": "cliente@email.com",
+        "items": [
+            {
+                "id": "prod_1",
+                "name": "Cortina de Linho Sob Medida",
+                "quantity": 1,
+                "price": 424.9,
+                "customizations": [
+                    {
+                        "label": "Tipo de Tecido",
+                        "value": "Gaze de Linho"
+                    },
+                    {
+                        "label": "Cor",
+                        "value": "Branco Cru"
+                    },
+                    {
+                        "label": "Largura (cm)",
+                        "value": "250"
+                    },
+                    {
+                        "label": "Altura (cm)",
+                        "value": "200"
+                    }
+                ]
+            },
+            {
+                "id": "prod_3",
+                "name": "Trilho Su\u00ed\u00e7o Simples (Metro)",
+                "quantity": 3,
+                "price": 35,
+                "customizations": []
+            }
+        ],
+        "totalAmount": 554.9,
+        "shippingAddress": {
+            "street": "Avenida Principal, 456",
+            "city": "Rio de Janeiro",
+            "zipCode": "20000-000"
+        },
+        "shippingCost": 25,
+        "status": "in_production",
+        "createdAt": "2025-05-10T11:06:41.982Z"
+    },
+    {
+        "id": "order_1759712855123",
+        "customerId": "user_1",
+        "customerName": "Cliente Teste",
+        "customerEmail": "cliente@email.com",
+        "items": [
+            {
+                "id": "prod_4",
+                "cartItemId": "cartItem_1759712795100",
+                "name": "Cortina Voil com Forro",
+                "price": 320.5,
+                "quantity": 1,
+                "customizations": []
+            }
+        ],
+        "totalAmount": 345.5,
+        "shippingAddress": {
+            "street": "Rua Ficticia, 789",
+            "city": "Belo Horizonte",
+            "zipCode": "30112-010"
+        },
+        "shippingCost": 25,
+        "status": "processing",
+        "createdAt": "2025-10-10T17:07:35.123Z"
+    }
+]

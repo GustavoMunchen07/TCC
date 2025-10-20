@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - Ane Cortinas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography,forms"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-stone-100 text-stone-800 antialiased">
+    <div id="app" class="flex flex-col min-h-screen">
+        <header id="main-header" class="sticky top-0 z-40 bg-white/80 backdrop-blur-lg shadow-sm"></header>
+
+        <main id="account-main" class="flex-grow container mx-auto px-4 py-8 md:py-16">
+            <!-- Content will be loaded here based on auth state -->
+        </main>
+
+        <footer id="main-footer" class="bg-stone-900 text-stone-300"></footer>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module">
+        import { initMain } from './js/main.js';
+        import { getCurrentUser, logout } from './js/auth.js';
+        import { getOrders } from './js/api.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initMain();
+            const mainContent = document.getElementById('account-main');
+            const user = getCurrentUser();
+
+            if (!user) {
+                mainContent.innerHTML = `
+                    <div class="text-center">
+                        <h1 class="text-2xl font-semibold">Acesso Negado</h1>
+                        <p class="mt-2 text-stone-600">Você precisa estar logado para acessar esta página.</p>
+                        <a href="login.html" class="mt-6 inline-block bg-amber-800 text-white font-semibold py-3 px-8 rounded-full hover:bg-amber-900 transition-colors duration-300">Fazer Login</a>
+                    </div>
+                `;
+                return;
+            }
+
+            mainContent.innerHTML = `
+                 <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h1 class="text-3xl md:text-4xl font-playfair-display">Olá, ${user.name}!</h1>
+                        <p class="text-stone-600">Bem-vindo(a) à sua área de cliente.</p>
+                    </div>
+                    <button id="logout-btn" class="bg-stone-200 text-stone-800 font-semibold py-2 px-4 rounded-md hover:bg-stone-300 transition-colors flex items-center gap-2">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        Sair
+                    </button>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-semibold mb-4 border-b pb-3">Meus Pedidos</h2>
+                    <div id="orders-list" class="space-y-4">
+                        <!-- Orders will be loaded here -->
+                        <div class="text-center py-8">
+                            <div class="loader"></div>
+                            <p class="mt-4">Carregando seus pedidos...</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const logoutBtn = document.getElementById('logout-btn');
+            logoutBtn.addEventListener('click', () => {
+                logout();
+                window.location.href = 'index.html';
+            });
+            
+            const ordersList = document.getElementById('orders-list');
+            const orders = await getOrders(user.id);
+
+            if (orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="text-center py-10">
+                        <i data-lucide="package-search" class="w-12 h-12 text-stone-400 mx-auto mb-4"></i>
+                        <p>Você ainda não fez nenhum pedido.</p>
+                    </div>
+                `;
+            } else {
+                ordersList.innerHTML = orders.map(order => `
+                    <div class="border rounded-md p-4 transition hover:shadow-md">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <div>
+                                <h3 class="font-semibold">Pedido #${order.id.slice(0, 8)}</h3>
+                                <p class="text-sm text-stone-500">Realizado em: ${new Date(order.createdAt).toLocaleDateString('pt-BR')}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-lg">R$ ${order.totalAmount.toFixed(2).replace('.', ',')}</p>
+                                <span class="status-badge status-${order.status}">${order.status.replace('_', ' ').replace(/(?:^|\s)\S/g, a => a.toUpperCase())}</span>
+                            </div>
+                        </div>
+                        <div class="text-sm">
+                            ${order.items.map(item => `
+                                <div class="flex justify-between items-center py-1 border-t">
+                                   <span>${item.quantity}x ${item.name}</span>
+                                   <span>R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
